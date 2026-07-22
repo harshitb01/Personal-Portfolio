@@ -2,26 +2,26 @@ import React, { useEffect } from "react";
 import "./experience.css";
 import { BiCheck } from "react-icons/bi";
 
-const languages = [
-  { name: "C#", level: "Experienced" },
-  { name: "HTML/CSS", level: "Experienced" },
-  { name: "JavaScript", level: "Intermediate" },
-  { name: "PHP", level: "Intermediate" },
-  { name: "React", level: "Intermediate" },
-  { name: "MySQL", level: "Intermediate" },
-  { name: "Python", level: "Beginner" },
-  { name: "Java", level: "Intermediate" },
+const production = [
+  { name: "Game Production" },
+  { name: "Technical Production" },
+  { name: "Agile & Scrum" },
+  { name: "Sprint Planning" },
+  { name: "Roadmap Planning" },
+  { name: "Stakeholder Management" },
+  { name: "Jira" },
+  { name: "Notion" },
 ];
 
-const tools = [
-  { name: "Blender", level: "Experienced" },
-  { name: "Unity Engine", level: "Experienced" },
-  { name: "Adobe Photoshop", level: "Intermediate" },
-  { name: "Adobe Premiere", level: "Intermediate" },
-  { name: "UPBGE", level: "Intermediate" },
-  { name: "GitHub", level: "Intermediate" },
-  { name: "Postman", level: "Intermediate" },
-  { name: "Microsoft Excel", level: "Intermediate" },
+const development = [
+  { name: "Unity" },
+  { name: "C#" },
+  { name: "Photon Fusion" },
+  { name: "Firebase" },
+  { name: "REST APIs" },
+  { name: "Git & GitHub" },
+  { name: "Bitbucket" },
+  { name: "CI/CD" },
 ];
 
 const Experience = () => {
@@ -53,26 +53,25 @@ const Experience = () => {
   }, []);
 
   return (
-    <section id="experience">
-      <h5>What skill I Have</h5>
-      <h2>My Skills</h2>
+    <section id="skills">
+      <h5>My Toolkit</h5>
+      <h2>Technical Skills</h2>
       <div className="container experience__container">
         <div className="experience__language glass-panel">
-          <h3>Languages Known</h3>
+          <h3>Production</h3>
 
           <div className="experinece__content">
-            {languages.map((lang, i) => (
+            {production.map((skill, i) => (
               <article
                 className="experience__details"
-                key={lang.name}
+                key={skill.name}
                 style={{ ["--i"]: i }}
               >
                 <span className="point-icon">
                   <BiCheck />
                 </span>
                 <div>
-                  <h4>{lang.name}</h4>
-                  <small className="text-light">{lang.level}</small>
+                  <h4>{skill.name}</h4>
                 </div>
               </article>
             ))}
@@ -80,21 +79,20 @@ const Experience = () => {
         </div>
 
         <div className="experience__tools glass-panel">
-          <h3>Tools Known</h3>
+          <h3>Development</h3>
 
           <div className="experinece__content">
-            {tools.map((t, i) => (
+            {development.map((skill, i) => (
               <article
                 className="experience__details"
-                key={t.name}
+                key={skill.name}
                 style={{ ["--i"]: i }}
               >
                 <span className="point-icon">
                   <BiCheck />
                 </span>
                 <div>
-                  <h4>{t.name}</h4>
-                  <small className="text-light">{t.level}</small>
+                  <h4>{skill.name}</h4>
                 </div>
               </article>
             ))}

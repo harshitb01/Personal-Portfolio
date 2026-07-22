@@ -95,9 +95,37 @@ h2{ font-size: 1.6rem; color: var(--ps5-accent); }
 h3{ font-size: 1.1rem; }
 
 /* Sections */
-section{ margin-top: 5.5rem; padding-bottom: 1rem; }
-section > h5 { text-align: center; color: var(--text-muted); font-weight: 600; letter-spacing: 1px; }
-section > h2 { text-align: center; margin-bottom: 1.6rem; }
+section{ margin-top: 6rem; padding-bottom: 1rem; scroll-margin-top: 84px; }
+
+/* PS5 content-row header: pill eyebrow + glowing title + accent bar */
+section > h5 {
+  display: table;
+  margin: 0 auto 0.7rem;
+  padding: 0.32rem 0.9rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: var(--ps5-accent-faint);
+  color: var(--ps5-accent-2);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+section > h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  text-shadow: 0 0 26px rgba(0, 118, 255, 0.28);
+}
+section > h2::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin: 0.8rem auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ps5-accent), var(--ps5-accent-2));
+  box-shadow: 0 0 16px rgba(0, 118, 255, 0.5);
+}
 
 /* Text utilities */
 .text-light { color: var(--text-muted); }
@@ -197,3 +225,67 @@ a:focus, button:focus, .btn:focus {
   100%{ transform: translateY(0); }
 }
 .float-slow { animation: subtle-float 14s ease-in-out infinite; }
+
+/* -------------------------------------------------
+   PS5 TILE SYSTEM — one consistent card behaviour
+   across every section: lift + accent border + glow
+   on hover, and a bright focus ring for keyboard nav.
+   ------------------------------------------------- */
+.about_card,
+.stat__card,
+.project__card,
+.journey__panel,
+.contact__option,
+.service,
+.experience__container > div {
+  transition: transform 260ms cubic-bezier(.2, .9, .2, 1),
+              box-shadow 260ms ease,
+              border-color 260ms ease,
+              background 260ms ease;
+}
+
+.about_card:hover,
+.stat__card:hover,
+.project__card:hover,
+.journey__panel:hover,
+.contact__option:hover,
+.service:hover,
+.experience__container > div:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 44px rgba(3, 6, 15, 0.55),
+              0 0 0 1px rgba(0, 168, 255, 0.35),
+              0 0 34px rgba(0, 118, 255, 0.18);
+}
+
+/* Keyboard focus ring — PS5 highlight for accessibility */
+.about_card:focus-visible,
+.stat__card:focus-visible,
+.project__card:focus-visible,
+.journey__panel:focus-visible,
+.contact__option:focus-visible,
+.service:focus-visible,
+.gallery-card:focus-visible,
+.experience__container > div:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ps5-accent),
+              0 0 26px rgba(0, 118, 255, 0.4);
+}
+
+/* Button glow on hover — controller-menu feel */
+.btn-primary:hover {
+  box-shadow: 0 10px 34px rgba(0, 118, 255, 0.28),
+              0 0 0 1px rgba(0, 168, 255, 0.45);
+  border-color: rgba(0, 168, 255, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about_card, .stat__card, .project__card, .journey__panel,
+  .contact__option, .service, .experience__container > div {
+    transition: none;
+  }
+  .about_card:hover, .stat__card:hover, .project__card:hover,
+  .journey__panel:hover, .contact__option:hover, .service:hover,
+  .experience__container > div:hover {
+    transform: none;
+  }
+}

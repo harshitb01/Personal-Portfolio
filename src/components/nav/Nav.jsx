@@ -77,7 +77,14 @@ const Nav = () => {
 
     return (
         <nav ref={navRef} className={`top-nav${isHidden ? " hidden" : ""}${menuOpen ? " open" : ""}`}>
-            <span className="top-time" aria-label="current time">{timeString}</span>
+            <div className="top-left">
+                <span className="top-avatar" aria-hidden="true">HB</span>
+                <span className="top-user">
+                    <span className="top-name">Harshit</span>
+                    <span className="top-status"><span className="top-dot" />Online</span>
+                </span>
+                <span className="top-time" aria-label="current time">{timeString}</span>
+            </div>
             <button
                 className="menu-toggle"
                 aria-label="Toggle navigation menu"
@@ -102,14 +109,21 @@ const Nav = () => {
                     onClick={() => { setActiveNav("#experience"); setMenuOpen(false); }}
                     className={activeNav === "#experience" ? "active" : ""}
                 >
-                    Skills
+                    Experience
                 </a>
                 <a
-                    href="#services"
-                    onClick={() => { setActiveNav("#services"); setMenuOpen(false); }}
-                    className={activeNav === "#services" ? "active" : ""}
+                    href="#projects"
+                    onClick={() => { setActiveNav("#projects"); setMenuOpen(false); }}
+                    className={activeNav === "#projects" ? "active" : ""}
                 >
-                    Work
+                    Projects
+                </a>
+                <a
+                    href="#skills"
+                    onClick={() => { setActiveNav("#skills"); setMenuOpen(false); }}
+                    className={activeNav === "#skills" ? "active" : ""}
+                >
+                    Skills
                 </a>
                 <a href={ResumePDF} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>
                     Resume

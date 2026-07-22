@@ -6,14 +6,15 @@ import IMGServices from "./assets/bg-texture.png";
 import Header from "./components/header/Header";
 import Nav from "./components/nav/Nav";
 import About from "./components/about/About";
-import Experience from "./components/experience/Experience";
+import Stats from "./components/stats/Stats";
 import Services from "./components/services/Services";
-// import Portfolio from "./components/portfolio/Portfolio";
-// import Showcase from "./components/showcase/TopShowcase";
+import Journey from "./components/journey/Journey";
+import Projects from "./components/projects/Projects";
+import Experience from "./components/experience/Experience";
 import ShowcaseBriefing from "./components/showcase/TopShowcaseBriefing";
-// import Testimonials from "./components/testimonials/Testimonials";
 import Contact from "./components/contact/Contact";
 import Footer from "./components/footer/Footer";
+import Trophies from "./components/trophies/Trophies";
 
 
 const App = () => {
@@ -23,29 +24,29 @@ const App = () => {
         const base = {
             url: `${baseOrigin}${typeof window !== "undefined" ? `${window.location.pathname}${window.location.hash}` : "/"}`,
             image: LOGO,
-            title: "Harshit Bhandari | Unity Game Developer Portfolio",
-            description: "Unity games, AI systems, multiplayer gameplay, and experimental interactive projects.",
+            title: "Harshit Bhandari | Game Producer & Technical Producer",
+            description: "Game Producer and Technical Producer with 3+ years leading commercial game development — production, cross-functional teams, and hands-on Unity from concept to launch.",
         };
         if (section === "#about") {
             return {
                 ...base,
-                title: "About Harshit Bhandari — Unity Game Developer",
-                description: "Background, skills, and focus areas: Unity, C#, performance, and player experience.",
+                title: "About Harshit Bhandari — Game Producer & Technical Producer",
+                description: "3+ years, 8 commercial titles. Leading people, production, and technology while staying hands-on in Unity.",
             };
         }
-        if (section === "#experience") {
+        if (section === "#skills") {
             return {
                 ...base,
-                title: "Skills — Unity, C#, Blender, Multiplayer, Tooling",
-                description: "Languages and tools used across shipped projects and prototypes.",
+                title: "Skills — Production, Agile, Unity, Multiplayer, Tooling",
+                description: "Production and technical skills across shipped commercial games and live projects.",
                 image: IMGDreadManor,
             };
         }
-        if (section === "#services") {
+        if (section === "#projects" || section === "#experience") {
             return {
                 ...base,
-                title: "Work — Selected Projects and Experience",
-                description: "Highlights: Dread Manor, NGO projects, arcade experiences, and more.",
+                title: "Work — Dread Manor, Dread Protocol & Commercial Games",
+                description: "Featured productions and professional experience leading commercial game development.",
                 image: IMGServices,
             };
         }
@@ -59,8 +60,8 @@ const App = () => {
     return (
         <>
             <Helmet>
-                <title>Harshit Bhandari | Unity Game Developer Portfolio</title>
-                <meta name="description" content="Harshit Bhandari | Unity Game Developer — Portfolio featuring Dread Manor, AI systems, multiplayer gameplay, and experimental interactive creations built with C# & Blender." />
+                <title>Harshit Bhandari | Game Producer & Technical Producer</title>
+                <meta name="description" content="Harshit Bhandari — Game Producer & Technical Producer with hands-on Unity expertise. 3+ years leading cross-functional teams and shipping commercial games like Dread Manor & Dread Protocol from concept to launch." />
                 <meta name="theme-color" content="#000000" />
                 <meta name="robots" content="index, follow" />
 
@@ -93,7 +94,7 @@ const App = () => {
                         "@context": "https://schema.org",
                         "@type": "Person",
                         name: "Harshit Bhandari",
-                        jobTitle: "Unity Game Developer",
+                        jobTitle: "Game Producer & Technical Producer",
                         url: typeof window !== "undefined" ? `${window.location.origin}` : undefined,
                     })}
                 </script>
@@ -127,9 +128,10 @@ const App = () => {
                         itemListElement: [
                             { "@type": "ListItem", position: 1, name: "Home", item: typeof window !== "undefined" ? `${window.location.origin}/#home` : undefined },
                             { "@type": "ListItem", position: 2, name: "About", item: typeof window !== "undefined" ? `${window.location.origin}/#about` : undefined },
-                            { "@type": "ListItem", position: 3, name: "Skills", item: typeof window !== "undefined" ? `${window.location.origin}/#experience` : undefined },
-                            { "@type": "ListItem", position: 4, name: "Work", item: typeof window !== "undefined" ? `${window.location.origin}/#services` : undefined },
-                            { "@type": "ListItem", position: 5, name: "Contact", item: typeof window !== "undefined" ? `${window.location.origin}/#contact` : undefined },
+                            { "@type": "ListItem", position: 3, name: "Experience", item: typeof window !== "undefined" ? `${window.location.origin}/#experience` : undefined },
+                            { "@type": "ListItem", position: 4, name: "Projects", item: typeof window !== "undefined" ? `${window.location.origin}/#projects` : undefined },
+                            { "@type": "ListItem", position: 5, name: "Skills", item: typeof window !== "undefined" ? `${window.location.origin}/#skills` : undefined },
+                            { "@type": "ListItem", position: 6, name: "Contact", item: typeof window !== "undefined" ? `${window.location.origin}/#contact` : undefined },
                         ],
                     })}
                 </script>
@@ -137,14 +139,15 @@ const App = () => {
             <Nav></Nav>
             <Header></Header>
             <About></About>
-            {/* <Showcase></Showcase> */}
-            {/* <Portfolio></Portfolio> */}
-            <Experience></Experience>
             <Services></Services>
+            <Stats></Stats>
+            <Journey></Journey>
+            <Projects></Projects>
+            <Experience></Experience>
             <ShowcaseBriefing></ShowcaseBriefing>
-            {/* <Testimonials></Testimonials> */}
             <Contact></Contact>
             <Footer></Footer>
+            <Trophies></Trophies>
         </>
     );
 };

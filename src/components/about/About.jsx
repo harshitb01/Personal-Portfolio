@@ -19,33 +19,36 @@ const About = () => {
                 <div className="about__content">
                     <div className="about_cards">
                         <article className="about_card">
-                            <FiUsers className="about__icon" />
-                            <h5> Clients </h5>
-                            <small> 5+ Worldwide </small>
-                        </article>
-
-                        <article className="about_card">
                             <FaAward className="about__icon" />
                             <h5>Experience</h5>
-                            <small> 3+ Years Working </small>
+                            <small> 3+ Years Producing </small>
                         </article>
 
                         <article className="about_card">
                             <VscFolderLibrary className="about__icon" />
-                            <h5> Projects </h5>
-                            <small> 10+ Completed </small>
+                            <h5> Games Shipped </h5>
+                            <small> 8 Commercial Titles </small>
+                        </article>
+
+                        <article className="about_card">
+                            <FiUsers className="about__icon" />
+                            <h5> Teams Led </h5>
+                            <small> Up to 10 People </small>
                         </article>
                     </div>
                     <p>
-                        <br />Unity Game Developer skilled in gameplay programming,
-                        mobile optimization, and multiplayer systems. Currently leading
-                        the game development team at Webanix, delivering client
-                        projects and original prototypes using Unity, JS and Monogame.
-                        Successfully launched Dread Manor on the Play Store and
-                        achieved a top 250 global ranking in Brackeys GameJam 2025
-                        out of 2300 entries. Proficient in C#, Blender, and AI Integration,
-                        with a strong focus on performance, visuals, and player
-                        experience.
+                        <br />I don't just build games; I lead the people, processes,
+                        and technology behind them. Over 3+ years I've delivered 8
+                        commercial titles spanning client productions, educational
+                        games, and independent horror, owning the full lifecycle from
+                        concept and roadmap planning through production, launch, and
+                        post-release. At Webanix I lead a multidisciplinary team through
+                        Agile delivery for commercial clients; independently I produce
+                        Dread Manor and Dread Protocol, directing globally distributed
+                        teams across engineering, art, design, audio, QA, and marketing
+                        to ship original horror games on Steam. I love bridging creative
+                        vision and technical execution and I stay hands-on in Unity
+                        when it counts.
                     </p>
                     <br />
                     <a href="#contact" className="btn btn-primary">

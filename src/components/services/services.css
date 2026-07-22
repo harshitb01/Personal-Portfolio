@@ -5,21 +5,15 @@
 }
 .service {
     background: var(--color-bg-variant);
-    border-radius: 0 0 2rem 2rem;
-    border: 1px solid var(--color-primary);
-    height: fit-content;
-    transition: var(--transition);
-}
-.service:hover {
-    background: transparent;
-    border-color: var(--color- primary-variant);
+    border-radius: 1.4rem;
+    border: 1px solid var(--ps5-border);
+    overflow: hidden;
     cursor: default;
 }
+.services__container { align-items: stretch; }
 .service__head {
-    background: var(--color-primary);
-    padding: 2rem;
-    border-radius: 0 0 2rem 2rem;
-    box-shadow: 0 2rem 1rem rgba(0, 0, 0, 0.1);
+    background: linear-gradient(135deg, var(--ps5-accent), var(--ps5-accent-2));
+    padding: 1.5rem 2rem;
 }
 
 .service__head h3 {
@@ -30,11 +24,11 @@
 /* Points panel / animation (Services) */
 /* make list a clean panel */
 .service__list {
-    padding: 1.4rem;
+    padding: 1.6rem;
     list-style: none;
-    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
-    border: 1px solid rgba(255,255,255,0.03);
-    border-radius: 1rem;
+    background: transparent;
+    border: none;
+    border-radius: 0;
     margin: 0;
 }
 

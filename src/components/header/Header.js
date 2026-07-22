@@ -152,10 +152,12 @@ export default function Header() {
       <div className={`hero-overlay ${galleryVisible ? "" : "hidden"}`} />
 
       <div className={`hero-content ${galleryVisible ? "" : "hidden"}`}>
+        <p className="hero-role">Game Producer · Technical Producer · Lead Unity Developer</p>
         <h1 className="hero-title">Harshit Bhandari</h1>
         <p className="hero-subtitle">
-          Game Developer with a Taste for the Experimental. Here's a showcase of
-          my work.
+          I turn ideas into shipped games — leading the people, production, and
+          technology behind them. 3+ years and 8 commercial titles delivered,
+          still hands-on in Unity. Here's a showcase of my work.
         </p>
       </div>
 

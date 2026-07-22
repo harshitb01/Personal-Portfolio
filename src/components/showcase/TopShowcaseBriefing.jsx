@@ -122,8 +122,8 @@ const TopShowcaseBriefing = () => {
 
     return (
     <section id="topShowcase">
-      <h5>Dread Manor</h5>
-      <h2>Mechanics Made</h2>
+      <h5>Still Hands-On · Dread Manor</h5>
+      <h2>Systems I've Built</h2>
       <div className="container showcaseBriefing__container">
         {data.map(({ id, videoId, title, points }, index) => (
           <article key={id} className="showcaseBriefing__item">

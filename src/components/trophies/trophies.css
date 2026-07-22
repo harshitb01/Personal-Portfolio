@@ -1,0 +1,205 @@
+/* -------------------------------------------------
+   PS5 TROPHY SYSTEM — trophy pops, HUD button, cabinet
+   Rarity colors follow the PlayStation trophy tiers.
+   ------------------------------------------------- */
+:root {
+  --rarity-bronze: #cd7f32;
+  --rarity-silver: #c4ccd6;
+  --rarity-gold: #ffd447;
+  --rarity-platinum: #7fd8ff;
+}
+
+/* ---- Trophy pops (bottom-left) ---- */
+.trophy-toasts {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+.trophy-toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 260px;
+  max-width: 340px;
+  padding: 0.7rem 0.95rem;
+  border-radius: 0.85rem;
+  background: linear-gradient(180deg, rgba(20, 26, 36, 0.96), rgba(11, 15, 23, 0.96));
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 18px 44px rgba(3, 6, 15, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text-primary);
+  animation: trophy-life 5.2s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+.trophy-toast::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(120deg, var(--tier, var(--ps5-accent)), transparent 60%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.trophy-toast { position: relative; }
+.trophy-toast__icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.14), transparent 60%),
+              rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 0 0 2px var(--tier, var(--ps5-accent)), 0 0 18px var(--tier-glow, rgba(0, 118, 255, 0.35));
+}
+.trophy-toast__body { display: flex; flex-direction: column; line-height: 1.25; }
+.trophy-toast__label {
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tier, var(--ps5-accent-2));
+  font-weight: 700;
+}
+.trophy-toast__name { font-size: 0.98rem; font-weight: 600; color: #fff; }
+
+/* ---- Rarity tinting (shared by toast + rows) ---- */
+.rarity-bronze   { --tier: var(--rarity-bronze);   --tier-glow: rgba(205, 127, 50, 0.4); }
+.rarity-silver   { --tier: var(--rarity-silver);   --tier-glow: rgba(196, 204, 214, 0.4); }
+.rarity-gold     { --tier: var(--rarity-gold);     --tier-glow: rgba(255, 212, 71, 0.45); }
+.rarity-platinum { --tier: var(--rarity-platinum); --tier-glow: rgba(127, 216, 255, 0.5); }
+
+/* ---- HUD button (bottom-right) ---- */
+.trophy-hud {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.6rem 0.9rem 0.6rem 0.75rem;
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--rarity-gold);
+  background: linear-gradient(180deg, rgba(20, 26, 36, 0.92), rgba(11, 15, 23, 0.92));
+  border: 1px solid rgba(255, 212, 71, 0.28);
+  box-shadow: 0 10px 30px rgba(3, 6, 15, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 1.05rem;
+  transition: transform 200ms cubic-bezier(0.2, 0.9, 0.2, 1), box-shadow 200ms ease, border-color 200ms ease;
+}
+.trophy-hud:hover { transform: translateY(-3px); border-color: rgba(255, 212, 71, 0.6); box-shadow: 0 16px 40px rgba(3, 6, 15, 0.6), 0 0 24px rgba(255, 212, 71, 0.25); }
+.trophy-hud:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--rarity-gold), 0 0 26px rgba(255, 212, 71, 0.4); }
+.trophy-hud__count { font-size: 0.82rem; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+.trophy-hud.pulse { animation: trophy-pulse 700ms ease 2; }
+
+/* ---- Cabinet ---- */
+.trophy-cabinet__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(3, 6, 15, 0.62);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  animation: trophy-fade 200ms ease both;
+}
+.trophy-cabinet {
+  width: min(460px, 100%);
+  max-height: min(80vh, 640px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 1.2rem;
+  background: linear-gradient(180deg, rgba(20, 26, 36, 0.98), rgba(8, 11, 18, 0.98));
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+  animation: trophy-rise 260ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+.trophy-cabinet__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.2rem 0.8rem; }
+.trophy-cabinet__head h3 { font-size: 1.15rem; color: #fff; }
+.trophy-cabinet__sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+.trophy-cabinet__close {
+  flex: none; display: grid; place-items: center;
+  width: 34px; height: 34px; border-radius: 50%;
+  color: var(--text-muted); cursor: pointer;
+  background: rgba(255, 255, 255, 0.05); border: 1px solid var(--ps5-border);
+  transition: color 200ms ease, background 200ms ease;
+}
+.trophy-cabinet__close:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+
+.trophy-progress { height: 4px; margin: 0 1.2rem; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.trophy-progress > span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--ps5-accent), var(--ps5-accent-2)); box-shadow: 0 0 12px rgba(0, 118, 255, 0.6); transition: width 400ms cubic-bezier(0.2, 0.9, 0.2, 1); }
+
+.trophy-list { padding: 0.8rem 1.2rem 0.4rem; margin: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.trophy-row {
+  position: relative;
+  display: flex; align-items: center; gap: 12px;
+  padding: 0.6rem 0.7rem;
+  border-radius: 0.7rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--ps5-border);
+  opacity: 0.55;
+  transition: opacity 200ms ease, background 200ms ease;
+}
+.trophy-row.got { opacity: 1; background: rgba(255, 255, 255, 0.035); border-color: color-mix(in srgb, var(--tier) 35%, transparent); }
+.trophy-row__icon {
+  display: grid; place-items: center; flex: none;
+  width: 40px; height: 40px; border-radius: 50%;
+  font-size: 1.1rem; color: var(--tier);
+  background: rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--tier) 60%, transparent);
+}
+.trophy-row.got .trophy-row__icon { box-shadow: inset 0 0 0 2px var(--tier), 0 0 16px var(--tier-glow); }
+.trophy-row__body { display: flex; flex-direction: column; line-height: 1.3; flex: 1; min-width: 0; }
+.trophy-row__name { font-size: 0.92rem; font-weight: 600; color: #fff; }
+.trophy-row__desc { font-size: 0.74rem; color: var(--text-muted); }
+.trophy-row__rarity { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; color: var(--tier); flex: none; }
+
+.trophy-reset {
+  margin: 0.4rem 1.2rem 1.1rem; padding: 0.5rem; cursor: pointer;
+  border-radius: 0.6rem; font-size: 0.78rem; font-weight: 600;
+  color: var(--text-muted); background: transparent; border: 1px solid var(--ps5-border);
+  transition: color 200ms ease, border-color 200ms ease;
+}
+.trophy-reset:hover { color: #fff; border-color: var(--glass-border); }
+
+/* ---- Animations ---- */
+@keyframes trophy-life {
+  0%   { transform: translateX(-120%); opacity: 0; }
+  7%   { transform: translateX(0);     opacity: 1; }
+  92%  { transform: translateX(0);     opacity: 1; }
+  100% { transform: translateX(-120%); opacity: 0; }
+}
+@keyframes trophy-life-rm { 0%, 100% { opacity: 0; } 7%, 92% { opacity: 1; } }
+@keyframes trophy-pulse { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-3px) scale(1.06); } }
+@keyframes trophy-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes trophy-rise { from { transform: translateY(16px) scale(0.98); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+
+/* ---- Mobile ---- */
+@media screen and (max-width: 600px) {
+  .trophy-toasts { left: 12px; right: 12px; bottom: 12px; }
+  .trophy-toast { min-width: 0; max-width: 100%; }
+  .trophy-hud { right: 14px; bottom: 14px; padding: 0.55rem 0.8rem 0.55rem 0.7rem; }
+}
+
+/* ---- Respect reduced motion: no slides/pulses, just fades ---- */
+@media (prefers-reduced-motion: reduce) {
+  .trophy-toast { animation: trophy-life-rm 5.2s ease both; }
+  .trophy-hud.pulse { animation: none; }
+  .trophy-cabinet, .trophy-cabinet__backdrop { animation: trophy-fade 160ms ease both; }
+  .trophy-hud, .trophy-cabinet__close, .trophy-row, .trophy-progress > span { transition: none; }
+  .trophy-hud:hover { transform: none; }
+}

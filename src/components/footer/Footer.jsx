@@ -19,10 +19,13 @@ const Footer = () => {
                     <a href="#about">About</a>
                 </li>
                 <li>
-                    <a href="#experience">Skills</a>
+                    <a href="#experience">Experience</a>
                 </li>
                 <li>
-                    <a href="#services">Work</a>
+                    <a href="#projects">Projects</a>
+                </li>
+                <li>
+                    <a href="#skills">Skills</a>
                 </li>
                 <li>
                     <a href={ResumePDF} target="_blank" rel="noopener noreferrer">Resume</a>
@@ -45,9 +48,9 @@ const Footer = () => {
             <div className="footer__copyright">
                 <small>&copy; Harshit Bhandari . All rights reserved.</small>
                 <p>
-                    If you're curious about Unity,
-                    check the official <a href="https://unity.com/" target="_blank" rel="noopener noreferrer">Unity</a> site
-                    and <a href="https://docs.unity3d.com/Manual/index.html" target="_blank" rel="noopener noreferrer">Unity Manual</a>.
+                    Game Producer &amp; Technical Producer — leading people, product, and
+                    technology from concept to launch. Currently producing
+                    <a href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer"> Dread Manor &amp; Dread Protocol</a> for Steam.
                 </p>
             </div>
         </footer>
