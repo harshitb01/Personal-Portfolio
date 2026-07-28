@@ -1,0 +1,22 @@
+/* ponytail: reuses .project__card styles from projects.css, only the deltas live here */
+.proto__container {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.proto__card .project__body {
+  padding: 1.2rem;
+}
+
+.proto__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.6rem;
+}
+
+.proto__links .btn {
+  font-size: 0.8rem;
+  padding: 0.5rem 1.1rem;
+}

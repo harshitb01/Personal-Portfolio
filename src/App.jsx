@@ -10,6 +10,7 @@ import Stats from "./components/stats/Stats";
 import Services from "./components/services/Services";
 import Journey from "./components/journey/Journey";
 import Projects from "./components/projects/Projects";
+import Prototypes from "./components/prototypes/Prototypes";
 import Experience from "./components/experience/Experience";
 import ShowcaseBriefing from "./components/showcase/TopShowcaseBriefing";
 import Contact from "./components/contact/Contact";
@@ -143,6 +144,7 @@ const App = () => {
             <Stats></Stats>
             <Journey></Journey>
             <Projects></Projects>
+            <Prototypes></Prototypes>
             <Experience></Experience>
             <ShowcaseBriefing></ShowcaseBriefing>
             <Contact></Contact>

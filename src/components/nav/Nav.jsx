@@ -2,6 +2,22 @@ import React, { useState, useEffect, useRef } from "react";
 import "./nav.css";
 import ResumePDF from "../../assets/Resume.pdf";
 
+// every <section id> on the page, in document order.
+// primary ones stay in the top bar; the rest live in the side rail (desktop)
+// and in the hamburger menu (mobile), so nothing is unreachable.
+const links = [
+    { href: "#", label: "Home", primary: true },
+    { href: "#about", label: "About", primary: true },
+    { href: "#services", label: "Services" },
+    { href: "#highlights", label: "Highlights" },
+    { href: "#experience", label: "Experience" },
+    { href: "#projects", label: "Projects", primary: true },
+    { href: "#prototypes", label: "Prototypes" },
+    { href: "#skills", label: "Skills", primary: true },
+    { href: "#topShowcase", label: "Systems" },
+    { href: "#contact", label: "Connect", primary: true },
+];
+
 const Nav = () => {
     const [activeNav, setActiveNav] = useState("#");
     const navRef = useRef(null);
@@ -76,67 +92,57 @@ const Nav = () => {
     }, [menuOpen]);
 
     return (
-        <nav ref={navRef} className={`top-nav${isHidden ? " hidden" : ""}${menuOpen ? " open" : ""}`}>
-            <div className="top-left">
-                <span className="top-avatar" aria-hidden="true">HB</span>
-                <span className="top-user">
-                    <span className="top-name">Harshit</span>
-                    <span className="top-status"><span className="top-dot" />Online</span>
-                </span>
-                <span className="top-time" aria-label="current time">{timeString}</span>
-            </div>
-            <button
-                className="menu-toggle"
-                aria-label="Toggle navigation menu"
-                aria-expanded={menuOpen}
-                onClick={() => setMenuOpen((v) => !v)}
-            >
-                ☰
-            </button>
-            <div className="top-links">
-                <a href="#" onClick={() => { setActiveNav("#"); setMenuOpen(false); }} className={activeNav === "#" ? "active" : ""}>
-                    Home
-                </a>
-                <a
-                    href="#about"
-                    onClick={() => { setActiveNav("#about"); setMenuOpen(false); }}
-                    className={activeNav === "#about" ? "active" : ""}
+        <>
+            <nav ref={navRef} className={`top-nav${isHidden ? " hidden" : ""}${menuOpen ? " open" : ""}`}>
+                <div className="top-left">
+                    <span className="top-avatar" aria-hidden="true">HB</span>
+                    <span className="top-user">
+                        <span className="top-name">Harshit</span>
+                        <span className="top-status"><span className="top-dot" />Online</span>
+                    </span>
+                    <span className="top-time" aria-label="current time">{timeString}</span>
+                </div>
+                <button
+                    className="menu-toggle"
+                    aria-label="Toggle navigation menu"
+                    aria-expanded={menuOpen}
+                    onClick={() => setMenuOpen((v) => !v)}
                 >
-                    About
-                </a>
-                <a
-                    href="#experience"
-                    onClick={() => { setActiveNav("#experience"); setMenuOpen(false); }}
-                    className={activeNav === "#experience" ? "active" : ""}
-                >
-                    Experience
-                </a>
-                <a
-                    href="#projects"
-                    onClick={() => { setActiveNav("#projects"); setMenuOpen(false); }}
-                    className={activeNav === "#projects" ? "active" : ""}
-                >
-                    Projects
-                </a>
-                <a
-                    href="#skills"
-                    onClick={() => { setActiveNav("#skills"); setMenuOpen(false); }}
-                    className={activeNav === "#skills" ? "active" : ""}
-                >
-                    Skills
-                </a>
-                <a href={ResumePDF} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>
-                    Resume
-                </a>
-                <a
-                    href="#contact"
-                    onClick={() => { setActiveNav("#contact"); setMenuOpen(false); }}
-                    className={activeNav === "#contact" ? "active" : ""}
-                >
-                    Connect
-                </a>
-            </div>
-        </nav>
+                    ☰
+                </button>
+                <div className="top-links">
+                    {links.map(({ href, label, primary }) => (
+                        <a
+                            key={href}
+                            href={href}
+                            onClick={() => { setActiveNav(href); setMenuOpen(false); }}
+                            className={`${primary ? "" : "secondary "}${activeNav === href ? "active" : ""}`}
+                        >
+                            {label}
+                        </a>
+                    ))}
+                    <a className="nav-resume" href={ResumePDF} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>
+                        Resume
+                    </a>
+                </div>
+            </nav>
+
+            <aside className="section-rail" aria-label="Section navigation">
+                {links.map(({ href, label }) => (
+                    <a
+                        key={href}
+                        href={href}
+                        onClick={() => setActiveNav(href)}
+                        className={`rail-dot${activeNav === href ? " active" : ""}`}
+                        aria-label={label}
+                        aria-current={activeNav === href ? "true" : undefined}
+                    >
+                        <span className="rail-tip">{label}</span>
+                        <span className="rail-mark" />
+                    </a>
+                ))}
+            </aside>
+        </>
     );
 };
 

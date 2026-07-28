@@ -19,8 +19,17 @@ nav.top-nav.hidden { transform: translateY(-100%); opacity: 0.4; }
 nav.top-nav .top-links {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: clamp(16px, 1.8vw, 28px);
 }
+/* secondary sections live in the side rail on desktop, in the menu on mobile */
+nav.top-nav .top-links a.secondary { display: none; }
+nav.top-nav .nav-resume {
+    padding: 6px 14px;
+    border: 1px solid var(--ps5-border);
+    border-radius: 999px;
+    background: var(--ps5-surface);
+}
+nav.top-nav .nav-resume:hover { border-color: var(--ps5-accent); }
 nav.top-nav .menu-toggle {
     display: none;
     background: transparent;
@@ -37,6 +46,7 @@ nav.top-nav .top-links a {
     letter-spacing: 0.06em;
     text-transform: uppercase;
     font-size: 0.9rem;
+    white-space: nowrap;
 }
 nav.top-nav .top-links a:hover { color: #fff; }
 nav.top-nav .top-links a.active { color: #fff; }
@@ -123,8 +133,57 @@ nav.top-nav .top-links a.active::after {
     }
 }
 
+/* Section rail — chapter-scrubber ticks, no container chrome. Desktop only. */
+.section-rail {
+    position: fixed;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 14px;
+}
+.rail-dot {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+.rail-tip {
+    white-space: nowrap;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+    opacity: 0;
+    transform: translateX(4px);
+    transition: var(--transition);
+    pointer-events: none;
+}
+/* the tick itself */
+.rail-mark {
+    width: 14px;
+    height: 2px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.25);
+    transition: var(--transition);
+}
+.rail-dot:hover .rail-tip { opacity: 1; transform: none; color: rgba(255, 255, 255, 0.8); }
+.rail-dot:hover .rail-mark { width: 22px; background: rgba(255, 255, 255, 0.55); }
+.rail-dot.active .rail-tip { opacity: 1; transform: none; color: #fff; }
+.rail-dot.active .rail-mark {
+    width: 30px;
+    background: var(--ps5-accent);
+    box-shadow: 0 0 8px rgba(0, 118, 255, 0.6);
+}
+
 /* Responsive menu */
 @media screen and (max-width: 900px) {
+    .section-rail { display: none; }
+    nav.top-nav .top-links a.secondary { display: block; }
     nav.top-nav {
         justify-content: space-between;
     }
