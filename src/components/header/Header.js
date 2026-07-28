@@ -19,7 +19,7 @@ const projects = [
       "https://www.notion.so/Dread-Manor-27334068b7b280ca8954eb57c4ca4ac7",
   },
   {
-    title: "So What's the question?",
+    title: "Quiz Clash",
     type: "Unity Websocket API Project",
     platform: "Arcade Game",
     videoId: "4hBlJHpCo3M",
@@ -28,7 +28,7 @@ const projects = [
       "https://www.notion.so/So-what-s-the-question-27634068b7b280de9a3fd857324ad437",
   },
   {
-    title: "Monster Maker",
+    title: "Creature Lab",
     type: "Unity Arduino Project",
     platform: "Arcade Game",
     videoId: "zyJjB7AnChE",
@@ -55,7 +55,7 @@ const projects = [
       "https://www.notion.so/Crispr-27634068b7b28092818edffc406e3a91",
   },
   {
-    title: "The Balancing Game",
+    title: "The Balance Master",
     type: "MonoGame Project",
     platform: "Arcade Game",
     videoId: "HQI_zGSIXEY",
@@ -64,7 +64,7 @@ const projects = [
       "https://www.notion.so/The-Balancing-Game-27634068b7b28014b5bcf921f32fd58f",
   },
   {
-    title: "Natural Mutations",
+    title: "Evolution Lab",
     type: "Unity Touch Screen Project",
     platform: "Arcade Game",
     videoId: "XTUs1KsdPWI",
@@ -100,11 +100,11 @@ export default function Header() {
     const onKey = (e) => {
       if (e.key === "ArrowLeft")
         setCurrentIndex((prev) =>
-          prev === 0 ? projects.length - 1 : prev - 1
+          prev === 0 ? projects.length - 1 : prev - 1,
         );
       if (e.key === "ArrowRight")
         setCurrentIndex((prev) =>
-          prev === projects.length - 1 ? 0 : prev + 1
+          prev === projects.length - 1 ? 0 : prev + 1,
         );
       if (e.key === "g" || e.key === "G") setGalleryVisible((v) => !v);
     };
@@ -152,7 +152,9 @@ export default function Header() {
       <div className={`hero-overlay ${galleryVisible ? "" : "hidden"}`} />
 
       <div className={`hero-content ${galleryVisible ? "" : "hidden"}`}>
-        <p className="hero-role">Game Producer · Technical Producer · Lead Unity Developer</p>
+        <p className="hero-role">
+          Game Producer · Technical Producer · Lead Unity Developer
+        </p>
         <h1 className="hero-title">Harshit Bhandari</h1>
         <p className="hero-subtitle">
           I turn ideas into shipped games — leading the people, production, and
